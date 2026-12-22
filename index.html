@@ -33,7 +33,7 @@ p{margin:0;max-width:62ch}a{color:var(--link)}b{color:var(--ink)}img{max-width:1
 .spot.on{opacity:1}
 #steps{grid-area:1/1;position:relative;z-index:1}
 .step{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:24px clamp(16px,3vw,48px)}
-.step>div{background:var(--bg);box-shadow:0 8px 30px #14252d40;border-radius:12px;padding:clamp(20px,2.4vw,32px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.step>div{position:relative;background:var(--bg);box-shadow:0 8px 30px #14252d40;border-radius:12px;padding:clamp(20px,2.4vw,32px);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .step.on>div{opacity:1;transform:none}
 .step h2{font:800 clamp(1.9rem,3vw,2.7rem)/1.05 "Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.005em}
 .step h2{display:flex;gap:8px;align-items:flex-start}.step h2 svg{flex:none;width:1.15em;height:1.15em;margin:-.06em 0 0 -.15em;color:light-dark(#c94f33,#f08a6c)}
@@ -110,7 +110,7 @@ p{margin:0;max-width:62ch}a{color:var(--link)}b{color:var(--ink)}img{max-width:1
 <article class="law contact"><div>
 <h2>Who to contact for support</h2>
 <div class="cols">
-<section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><!-- Tabler icon: report-analytics (MIT) --><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path d="M9 17v-5" /><path d="M12 17v-1" /><path d="M15 17v-3" /></svg><h3>PDFs and data</h3><a href="mailto:rattana.yeang@ousd.org">rattana.yeang<wbr>@ousd.org</a><p>For PDFs or any questions about the data on this report. This email is also at the bottom of each report.</p></section>
+<section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><!-- Tabler icon: report-analytics (MIT) --><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path d="M9 17v-5" /><path d="M12 17v-1" /><path d="M15 17v-3" /></svg><h3>PDFs and data</h3><a href="mailto:rattana.yeang@ousd.org">rattana.yeang<wbr>@ousd.org</a><p>For PDFs or any questions about the data on this report.</p></section>
 <section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><!-- Tabler icon: checklist (MIT) --><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8" /><path d="M14 19l2 2l4 -4" /><path d="M9 8h4" /><path d="M9 12h2" /></svg><h3>Taking the ELPAC</h3><a href="mailto:testing@ousd.org">testing<wbr>@ousd.org</a><p>For specific questions about taking the ELPAC.</p></section>
 <section><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><!-- Tabler icon: messages (MIT) --><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" /><path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" /></svg><h3>Reclassification</h3><a href="mailto:reclassification@ousd.org">reclassification<wbr>@ousd.org</a><p>For any other questions about reclassification.</p></section>
 </div></div></article></div>
@@ -121,7 +121,11 @@ let cur=0;
 const place=()=>{const full=view.clientWidth,vw=full*(innerWidth<=680?1:.615),left=full-vw,vh=view.clientHeight,W=Math.min(vw*.9,vh*.92/RATIO),H=W*RATIO;page.style.width=W+'px';page.style.height=H+'px';
 const r=steps[cur].dataset.r?steps[cur].dataset.r.split(',').map(Number):null,two=steps[cur].dataset.page==='2'?1.6:0;let[x,y,w,h]=r||[0,0,1,1];y+=two;
 const s=r?Math.min(vw*.86/(w*W),vh*.8/(h*H),5):1; // 5 is the closest zoom, so small parts stay sharp
-page.style.transform=`translate(${left+vw/2-s*(x+w/2)*W}px,${vh/2-s*(y+h/2)*H}px) scale(${s})`;
+// Whole-page steps on wide screens: center the card and the report together as a pair
+let mid=left+vw/2;steps.forEach(e=>{if(e.dataset.r)return;const c=e.firstElementChild;c.style.left='';if(innerWidth<=680)return;
+const gap=Math.max(24,Math.min(72,full*.05)),x0=(full-c.offsetWidth-gap-W)/2,pad=parseFloat(getComputedStyle(e).paddingLeft);if(x0<=pad)return;
+c.style.left=x0-pad+'px';if(e===steps[cur])mid=x0+c.offsetWidth+gap+W/2});
+page.style.transform=`translate(${mid-s*(x+w/2)*W}px,${vh/2-s*(y+h/2)*H}px) scale(${s})`;
 if(r)Object.assign(spot.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%',borderRadius:(innerWidth<=680?14:22)/s+'px'}); // same corner size on screen at every zoom
 spot.classList.toggle('on',!!r)};
 const tour=$('#tour');law=$('#law');tour.style.setProperty('--n',steps.length+law.children.length+1); // one extra screen for each full page, and one for the first closing slide to slide over
